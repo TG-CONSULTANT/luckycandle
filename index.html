@@ -15,10 +15,13 @@
     </style>
 </head>
 <body>
-    <!-- แก้ไขตรงนี้: เพิ่ม allow="geolocation" เพื่อเปิดสิทธิ์ GPS -->
-    <iframe 
-        src="https://script.google.com/macros/s/AKfycbzHbW-WF0l5WBSxyNO93cnc-B2Myj8_hOYIodLx3zAgYr8jwsYQ6ZPR-vvR2wm0-QP3/exec"
-        allow="geolocation">
-    </iframe>
+    <!-- ไม่ใส่ src ตรงนี้แล้ว ให้ script ด้านล่างเป็นตัวกำหนด เพื่อส่งค่า ?m=... จาก QR Code ต่อเข้าไปให้แอป -->
+    <iframe id="app" allow="geolocation; camera; clipboard-write"></iframe>
+
+    <script>
+        var EXEC = 'https://script.google.com/macros/s/AKfycbzHbW-WF0l5WBSxyNO93cnc-B2Myj8_hOYIodLx3zAgYr8jwsYQ6ZPR-vvR2wm0-QP3/exec';
+        // window.location.search คือส่วนหลังเครื่องหมาย ? เช่น ?m=M0001 (ถ้าไม่มีจะเป็นค่าว่าง เปิดหน้า Login ตามปกติ)
+        document.getElementById('app').src = EXEC + window.location.search;
+    </script>
 </body>
 </html>
